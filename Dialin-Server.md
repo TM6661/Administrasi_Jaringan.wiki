@@ -63,3 +63,42 @@ Karena saya memakai 192 maka commandnya : cp db.127 db.192
 12. Mengecek DNS
    Kita tinggal mengecek apakah DNS berhasil disetting menggunakan nslookup
    Jika terjadi error itu artinya konfigurasi ada yang salah.
+
+## Prinsip Kerja Proxy Server
+   Cara kerja proxy server adalah client yang tersambung dengan proxy server dan meminta layanan tertentu seperti file, koneksi, akses web page, ataupun lainnya. Proxy server yang digunakan akan mengevaluasi permintaan layanan tersebut sesuai dengan aturan filternya. Sebagai contoh, proxy server dapat menyaring traffic berdasarkan IP (Internet Protocol) address. Jika permintaan itu divalidasi oleh fiternya, maka proxy akan menyediakan apa yang diminta dengan menyambung ke server yang diminta dan meminta layanan dari server tersebut untuk clientnya.
+
+## Installasi dan Konfigurasi Proxy Server
+1. Install aplikasi Squid3
+   Masuklah sebagai root dengan perintah sudo su, lalu install aplikasi Squid3 dengan perintah “apt-get install squid3”
+2. Mengubah alamat IP
+   Ketikkan perintah berikut di terminal: “nano /etc/network/interfaces”
+3. Lalu masukkan alamat IP yang akan digunakan untuk proxy server
+   Konfigurasi Proxy Server<br>
+![](http://www.immersa-lab.com/wp-content/uploads/2018/02/3.jpg)<br>
+   Edit isi file sesuai dengan gambar diatas, untuk alamat IP sesuaikan dengan alamat IP yang kalian butuhkan
+4. Restart network
+   Langkah selanjutnya merestart jaringan agar IP pada Ubuntu berubah, ketikan perintah “/etc/init.d/networking restart” pada terminal untuk merestart jaringan.
+5. Mengkonfigurasi file squid
+   Masuklah pada direktori squid lalu buka file konfigurasi squid dengan mengetikan perintah “nano squid.conf”.
+   Lalu cari baris “And finally deny all other access to this proxy” dengan kombinasi tombol Ctrl+W, edit dan tambah file konfigurasi squid sesuai gambar berikut.<br>
+![](http://www.immersa-lab.com/wp-content/uploads/2018/02/7.jpg)<br>
+6. Membuat file “urlblok.txt” pada direktori squid
+   Langkah selanjutnya membuat file urlblok.txt pada direktori squid untuk memblok situs-situs  yang kita inginkan.
+7. Mengkonfigurasi jaringan browser
+   Bukalah browser anda, Open menu-Preferences-Advanced-Network-Setting dan lakukan konfigurasi sesuai gambar berikut.<br>
+![](http://www.immersa-lab.com/wp-content/uploads/2018/02/9.jpg)
+<br>
+8. Buka situs yang kita setting pada urlblok.txt
+   Bukalah situs yang kita blokir dan tampilan situs akan terblokir
+   Tampilan situs akan error dan tidak bisa di buka.<br>
+9. Menambahkan Authentication
+   kita bisa menambahkan authentication atau hak akses berupa Username dan Password dengan menginstall “Apache2-utils” dengan mengetikkan perintah “apt-get install apache2-utils” pada terminal.<br>
+10. Mengubah isi konfigurasi squid
+   Buka kembali kofigurasi squid dan edit isi file squid.conf sesuai gambar berikut.<br>
+11. Membuat hak akses
+   Ketikkan perintah “htpasswd –c /etc/squid.users [nama user]” pada terminal untuk membuat hak akses.
+   Lalu berikan password sesuai yang kita inginkan dan lakukan konfirmasi terhadap konfigurasi untuk hak akses dengan mengetikkan perintah “chmod o+r /etc/squid/users” pada terminal.<br>
+12. Buka situs yang kita blokir
+   Buka kembali situs yang telah kita blokir dan proxy akan meminta hak akses untuk membuka situs.
+
+![](http://www.immersa-lab.com/wp-content/uploads/2018/02/14.jpg)
