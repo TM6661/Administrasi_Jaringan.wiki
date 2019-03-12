@@ -52,14 +52,14 @@ Karena saya memakai 192 maka commandnya : cp db.127 db.192
    Lalu load file forward dan reversenya
    Command : named-checkzone db.vgax db.192
    Setelah OK itu artinya file berhasil di load
-10.Ganti nameserver
+10. Ganti nameserver
    Setelah selesai saatnya kita mengganti nameserver sesuai dengan IP yang kita setting tadi
    buka file resolv.conf dengan mengetikkan command : nano /etc/resolv.conf
    lalu isikan nameserver nya
-11.Start bind9
+11. Start bind9
    Terakhir kita Start service aplikasi bind9
    Command : etc/init.d/bind9 start
    Jika ada tanda OK itu artinya bind9 berhasil dijalankan
-12.Mengecek DNS
+12. Mengecek DNS
    Kita tinggal mengecek apakah DNS berhasil disetting menggunakan nslookup
    Jika terjadi error itu artinya konfigurasi ada yang salah.
