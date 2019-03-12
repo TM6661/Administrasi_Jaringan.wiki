@@ -25,3 +25,41 @@ Jadi, jika apa yang dicari di server DNS pertama tidak ditemukan. Pencarian dila
    Ketikkan Command berikut pada terminal : nano /etc/network/interfaces
 3. Edit alamat IP server DNS
    Lalu, Masukkan alamat ip yang ingin anda gunakan sebagai alamat ip DNS server.
+![](http://www.immersa-lab.com/wp-content/uploads/2018/02/3.png)
+   Edit isi file sesuai dengan gambar di atas. Untuk alamat IP dan netmask kalian menggunakan IP dan netmask kalian sendiri. Di sini saya menggunakan IP 192.168.98.131 dan netmask 255.255.255.0
+4. Langkah berikutnya adalah merestart jaringan agar IP pada ubuntu berubah.
+   Command : /etc/init./d/networking restart
+5. Konfigurasi default-zones
+   Lalu kita konfigurasi forward dan reverse default-zones nya
+   Dengan command : nano /etc/bind/named.conf.default-zones
+   Disini kalian menggunakan domain sendiri untuk konfigurasi DNS server (db.namadomain). Disini saya menggunakan domain db.vgax sebagai contoh. Dan db.192 agar sama dengan IP. Dan dari konfigurasi di atas db.vgax adalah file forward dan db.192 adalah file reversenya.
+6. Copy file forward db.local
+   Salin file dari db.local ke db.namadomain
+   contoh command : cp db.local db.vgax
+   Jika kalian masih belum berada pada directory bind, maka masukkan command : cp /etc/bind/db.local /etc/bind/db.vgax
+   Sesuaikan file db. sesuai nama domain kalian.
+
+   Salin file ini bertujuan agar file asli tidak rusak ketika kita melakukan edit pada file tersebut. Jadi ketika kita lupa kita tidak akan kehilangan file tersebut.
+7. Copy file reverse db.127
+   Salin file dari db.127 ke db.192
+Karena saya memakai 192 maka commandnya : cp db.127 db.192
+   Jika kalian masih belum berada pada directory bind, maka masukkan command : cp /etc/bind/db.127 /etc/bind/db.192
+8. Edit file forward dan reverse
+   Setelah itu edit file db.vgax dan db.192
+9. Pengecekkan dan load serial file
+   Setelah itu kita cek apakah ada salah pengetikkan pada script
+   Dengan command : named-checkconf
+   Lalu load file forward dan reversenya
+   Command : named-checkzone db.vgax db.192
+   Setelah OK itu artinya file berhasil di load
+10.Ganti nameserver
+   Setelah selesai saatnya kita mengganti nameserver sesuai dengan IP yang kita setting tadi
+   buka file resolv.conf dengan mengetikkan command : nano /etc/resolv.conf
+   lalu isikan nameserver nya
+11.Start bind9
+   Terakhir kita Start service aplikasi bind9
+   Command : etc/init.d/bind9 start
+   Jika ada tanda OK itu artinya bind9 berhasil dijalankan
+12.Mengecek DNS
+   Kita tinggal mengecek apakah DNS berhasil disetting menggunakan nslookup
+   Jika terjadi error itu artinya konfigurasi ada yang salah.
