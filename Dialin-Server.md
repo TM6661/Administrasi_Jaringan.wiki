@@ -25,7 +25,7 @@ Jadi, jika apa yang dicari di server DNS pertama tidak ditemukan. Pencarian dila
    Ketikkan Command berikut pada terminal : nano /etc/network/interfaces
 3. Edit alamat IP server DNS
    Lalu, Masukkan alamat ip yang ingin anda gunakan sebagai alamat ip DNS server.
-![](http://www.immersa-lab.com/wp-content/uploads/2018/02/3.png)
+![](http://www.immersa-lab.com/wp-content/uploads/2018/02/3.png)<br>
    Edit isi file sesuai dengan gambar di atas. Untuk alamat IP dan netmask kalian menggunakan IP dan netmask kalian sendiri. Di sini saya menggunakan IP 192.168.98.131 dan netmask 255.255.255.0
 4. Langkah berikutnya adalah merestart jaringan agar IP pada ubuntu berubah.
    Command : /etc/init./d/networking restart
